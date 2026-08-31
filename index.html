@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProofPack — Evidence Workspace</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand"><span class="mark">✦</span><div><b>Proof<span>Pack</span></b><small>Evidence Workspace</small></div></div>
+    <div class="top-actions">
+      <button id="captureBtn" class="primary">＋ Capture</button>
+      <button id="exportBtn" class="ghost">Export</button>
+      <button id="settingsBtn" class="iconbtn">⚙</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="nav-title">WORKSPACE</div>
+      <button class="nav active" data-view="overview">⌂ <span>Overview</span></button>
+      <button class="nav" data-view="cases">▣ <span>Cases</span><em id="caseBadge">0</em></button>
+      <button class="nav" data-view="evidence">◈ <span>Evidence</span><em id="evidenceBadge">0</em></button>
+      <button class="nav" data-view="timeline">◷ <span>Timeline</span></button>
+      <button class="nav" data-view="report">▤ <span>Report</span></button>
+      <div class="nav-title">TOOLS</div>
+      <button class="nav" id="newCaseBtn">＋ <span>New Case</span></button>
+      <button class="nav" id="backupBtn">⇩ <span>Backup</span></button>
+      <button class="nav" id="restoreBtn">⇧ <span>Restore</span></button>
+      <input id="restoreFile" type="file" accept="application/json" hidden>
+      <div class="side-note">LOCAL-FIRST<br><span>Your evidence stays in this extension until you choose to export it.</span></div>
+    </aside>
+
+    <main class="main">
+      <section class="view" id="overviewView">
+        <div class="welcome">
+          <div><span class="eyebrow">LOCAL-FIRST EVIDENCE SYSTEM</span><h1>Turn online events into <strong>proof-ready cases.</strong></h1><p>Capture important pages, organize evidence, build a timeline and create a clean report.</p></div>
+          <button class="primary large" id="heroCapture">Capture Current Page</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><small>TOTAL CASES</small><b id="statCases">0</b><span>Organized cases</span></div>
+          <div class="stat"><small>EVIDENCE ITEMS</small><b id="statEvidence">0</b><span>Captured items</span></div>
+          <div class="stat"><small>ACTIVE CASE</small><b id="statActive">—</b><span>Current workspace</span></div>
+          <div class="stat"><small>STORAGE</small><b id="statStorage">LOCAL</b><span>No cloud required</span></div>
+        </div>
+        <div class="columns">
+          <section class="panel"><div class="panel-head"><h2>Active Case</h2><button id="editCaseBtn">Edit</button></div><div id="activeCase"></div></section>
+          <section class="panel"><div class="panel-head"><h2>Recent Evidence</h2><button data-view="evidence">View all</button></div><div id="recentEvidence"></div></section>
+        </div>
+      </section>
+
+      <section class="view hidden" id="casesView"><div class="page-head"><div><span class="eyebrow">CASE MANAGEMENT</span><h1>Your Cases</h1></div><button class="primary" id="newCaseBtn2">＋ New Case</button></div><div id="caseList" class="case-list"></div></section>
+      <section class="view hidden" id="evidenceView"><div class="page-head"><div><span class="eyebrow">EVIDENCE LIBRARY</span><h1>Evidence</h1></div><input id="searchEvidence" class="search" placeholder="Search title, domain or URL…"></div><div id="evidenceGrid" class="evidence-grid"></div></section>
+      <section class="view hidden" id="timelineView"><div class="page-head"><div><span class="eyebrow">CHRONOLOGY</span><h1>Case Timeline</h1></div></div><div id="timelineList" class="timeline"></div></section>
+      <section class="view hidden" id="reportView"><div class="page-head"><div><span class="eyebrow">EXPORT CENTER</span><h1>Proof Pack Report</h1><p>Review the active case before printing or saving as PDF.</p></div><button class="primary" id="printBtn">Print / Save PDF</button></div><div id="reportPreview" class="report-paper"></div></section>
+    </main>
+  </div>
+</div>
+<div id="modal" class="modal hidden"></div>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
